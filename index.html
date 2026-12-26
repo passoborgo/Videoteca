@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Videoteca & Elenco – Rev 13</title>
+<title>Videoteca & Elenco – Rev 20</title>
 <style>
 :root{--bg:#071827;--panel:#0d2639;--panel2:#12364d;--line:#24516a;--txt:#e8f3fa;--muted:#9bb4c5;--cyan:#49c4e8;--gold:#f2c56b}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#071827,#0b2235 60%,#071827);color:var(--txt);font:14px/1.45 system-ui,Segoe UI,sans-serif}
@@ -14,11 +14,16 @@ input.search{flex:1;min-width:220px}.hidden{display:none!important}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(110px,1fr));gap:10px;margin:14px 0}.stat{background:linear-gradient(145deg,#0e2b40,#0a2031);border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{font-size:22px;display:block}.stat span{font-size:12px;color:var(--muted)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:13px}.card{background:linear-gradient(155deg,#102e43,#091d2d);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}.card:hover{transform:translateY(-3px);border-color:var(--cyan)}
 .poster{height:265px;background:linear-gradient(135deg,#153f59,#071827);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#80a8bd;font-size:30px;font-weight:800}.poster img{width:100%;height:100%;object-fit:cover}.body{padding:11px}.title{font-weight:750;font-size:15px;line-height:1.3;margin:7px 0}.meta{color:var(--muted);font-size:12px;margin:3px 0}.seq{display:flex;gap:5px;flex-wrap:wrap}.pill{font-size:10px;background:#163c52;border:1px solid #28546b;padding:3px 7px;border-radius:20px;color:#c6e7f5}.rating{color:var(--gold);font-weight:800;font-size:17px}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px;width:100%}table{width:100%;border-collapse:collapse;min-width:1180px;background:#0b2234;table-layout:auto}th,td{text-align:center!important;padding:8px 9px;border-bottom:1px solid #1b4056;vertical-align:middle}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px;width:100%}table{width:100%;border-collapse:collapse;min-width:1260px;background:#0b2234;table-layout:auto}th,td{text-align:center!important;padding:8px 9px;border-bottom:1px solid #1b4056;vertical-align:middle}
 #listRows td:nth-child(2),#listRows td:nth-child(3),table thead th:nth-child(2),table thead th:nth-child(3){min-width:76px;width:76px;white-space:nowrap}
 #listRows td:nth-child(4),table thead th:nth-child(4){min-width:125px;width:125px}th{position:sticky;top:0;background:#14374c;color:#b9e8f6;font-size:11px;letter-spacing:.4px}td{font-size:12px}tr:hover td{background:#102e43}.cover-cell{width:76px;min-width:76px}.cover-thumb{width:48px;height:68px;object-fit:cover;border-radius:5px;border:1px solid #356078;cursor:pointer;display:block;margin:auto;transition:transform .15s,border-color .15s}.cover-thumb:hover{transform:scale(1.09);border-color:var(--cyan)}.cover-fallback{width:48px;height:68px;border:1px solid #356078;border-radius:5px;background:#12364d;color:#9fc8db;display:flex;align-items:center;justify-content:center;margin:auto;font-weight:800;cursor:pointer}
 .formgrid{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:11px;color:#b9d1df;font-weight:700}.formpanel{background:#0b2234;border:1px solid var(--line);padding:15px;border-radius:12px;margin:12px 0}.formpanel h3{margin:0 0 12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.modal{position:fixed;inset:0;background:#020b12dd;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.open{display:flex}.detail{width:min(850px,100%);max-height:92vh;overflow:auto;background:#0c2639;border:1px solid #34718c;border-radius:16px;padding:18px;display:grid;grid-template-columns:220px 1fr;gap:18px}.detailposter{width:100%;aspect-ratio:2/3;background:#102e43;border-radius:9px;object-fit:cover}.detail h2{margin:0 0 8px}.detailmeta{color:var(--muted);margin:7px 0}.personal-review{margin:14px 0;padding:13px;border:1px solid #34718c;border-radius:10px;background:#102e43}.review-heading{font-size:11px;font-weight:800;letter-spacing:1px;color:#75d3ef;margin-bottom:7px}.review-content{white-space:pre-wrap;line-height:1.55;color:#e8f3fa}.field.full{grid-column:1/-1}.close{float:right}.foot{color:var(--muted);font-size:11px;margin-top:16px}
+.modal{position:fixed;inset:0;background:#020b12dd;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal.open{display:flex}.detail{width:min(850px,100%);max-height:92vh;overflow:auto;background:#0c2639;border:1px solid #34718c;border-radius:16px;padding:18px;display:grid;grid-template-columns:220px 1fr;gap:18px}.detailposter{width:100%;aspect-ratio:2/3;background:#102e43;border-radius:9px;object-fit:cover}
+.financial-panel{display:grid!important;grid-template-columns:1fr;gap:10px;margin-top:14px;visibility:visible!important;min-height:84px}
+.financial-box{border:1px solid #34718c;border-radius:10px;padding:12px;background:linear-gradient(135deg,#12364d,#0b2436);min-width:0}
+.financial-box .financial-label{font-size:10px;font-weight:850;letter-spacing:1px;color:#75d3ef;text-transform:uppercase;margin-bottom:6px}
+.financial-box .financial-value{font-size:18px;font-weight:850;color:#f2f8fc;overflow-wrap:anywhere}
+.financial-box .financial-value.missing{font-size:12px;font-weight:600;color:#819bad;font-style:italic}.detail h2{margin:0 0 8px}.detailmeta{color:var(--muted);margin:7px 0}.personal-review{margin:14px 0;padding:13px;border:1px solid #34718c;border-radius:10px;background:#102e43}.review-heading{font-size:11px;font-weight:800;letter-spacing:1px;color:#75d3ef;margin-bottom:7px}.review-content{white-space:pre-wrap;line-height:1.55;color:#e8f3fa}.field.full{grid-column:1/-1}.close{float:right}.foot{color:var(--muted);font-size:11px;margin-top:16px}
 @media(max-width:650px){.stats{grid-template-columns:repeat(3,1fr)}.formgrid{grid-template-columns:1fr 1fr}.detail{grid-template-columns:1fr}.detailposter{max-width:180px}.poster{height:230px}.mainnav button{min-width:112px;padding:9px 12px}.mainnav button+button{margin-left:8px;padding-left:14px}}
 .navgroups{display:flex;align-items:flex-start;gap:24px;margin:0 0 16px;padding:0 0 16px;border-bottom:1px solid var(--line);max-width:100%}
 .navgroup{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;flex:0 1 390px}
@@ -33,8 +38,32 @@ input.search{flex:1;min-width:220px}.hidden{display:none!important}
 .trailer-player{width:100%;aspect-ratio:16/9;background:#020b12;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .trailer-player iframe{width:100%;height:100%;border:0}
 .trailer-empty{color:var(--muted);padding:20px;text-align:center}
+.rating-cell{font-weight:850;font-size:13px;border-radius:6px;padding:5px 9px;display:inline-block;min-width:42px}
+.rating-8{color:#ffe45c;background:rgba(255,228,92,.13);border:1px solid rgba(255,228,92,.35)}
+.rating-9{color:#ff45c8;background:rgba(255,69,200,.13);border:1px solid rgba(255,69,200,.38)}
+.rating-10{color:#65ff68;background:rgba(101,255,104,.13);border:1px solid rgba(101,255,104,.38)}
+.rating-low{color:#ffad42;background:rgba(255,157,48,.13);border:1px solid rgba(255,157,48,.42)}
+.rating-poor{color:#ff6262;background:rgba(255,64,64,.14);border:1px solid rgba(255,64,64,.45)}
+/* Evidenzia l'intera riga nell'elenco e l'intera scheda in Videoteca */
+tr.row-rating-8 td{background:rgba(255,228,92,.10)!important}
+tr.row-rating-9 td{background:rgba(255,69,200,.12)!important}
+tr.row-rating-10 td{background:rgba(101,255,104,.12)!important}
+tr.row-rating-low td{background:rgba(255,157,48,.13)!important}
+tr.row-rating-poor td{background:rgba(255,64,64,.15)!important}
+tr.row-rating-8 td:first-child{box-shadow:inset 4px 0 #ffe45c}
+tr.row-rating-9 td:first-child{box-shadow:inset 4px 0 #ff45c8}
+tr.row-rating-10 td:first-child{box-shadow:inset 4px 0 #65ff68}
+tr.row-rating-low td:first-child{box-shadow:inset 4px 0 #ff9d30}
+tr.row-rating-poor td:first-child{box-shadow:inset 4px 0 #ff4040}
+.card.card-rating-8{border:2px solid #ffe45c!important;background:linear-gradient(180deg,rgba(255,228,92,.22),rgba(8,29,44,.96))!important;box-shadow:inset 0 0 0 1px rgba(255,228,92,.18)}
+.card.card-rating-9{border:2px solid #ff45c8!important;background:linear-gradient(180deg,rgba(255,69,200,.24),rgba(8,29,44,.96))!important;box-shadow:inset 0 0 0 1px rgba(255,69,200,.2)}
+.card.card-rating-10{border:2px solid #65ff68!important;background:linear-gradient(180deg,rgba(101,255,104,.22),rgba(8,29,44,.96))!important;box-shadow:inset 0 0 0 1px rgba(101,255,104,.18)}
+.card.card-rating-low{border:2px solid #ff9d30!important;background:linear-gradient(180deg,rgba(255,157,48,.23),rgba(8,29,44,.96))!important;box-shadow:inset 0 0 0 1px rgba(255,157,48,.18)}
+.card.card-rating-poor{border:2px solid #ff4040!important;background:linear-gradient(180deg,rgba(255,64,64,.25),rgba(8,29,44,.96))!important;box-shadow:inset 0 0 0 1px rgba(255,64,64,.2)}
+.cinema-flag{display:inline-flex;align-items:center;gap:4px;color:#8ee7ff;background:#123d56;border:1px solid #28708c;border-radius:16px;padding:4px 8px;font-size:11px;font-weight:800;white-space:nowrap}
+.cinema-empty{color:#557184}
 .month-cell{font-weight:750;line-height:1.45;border-left:3px solid var(--month-color);background:color-mix(in srgb,var(--month-color) 14%,#0b2234);min-width:125px}.month-1{--month-color:hsl(0 62% 58%)}.month-2{--month-color:hsl(30 62% 58%)}.month-3{--month-color:hsl(60 62% 58%)}.month-4{--month-color:hsl(90 62% 58%)}.month-5{--month-color:hsl(120 62% 58%)}.month-6{--month-color:hsl(150 62% 58%)}.month-7{--month-color:hsl(180 62% 58%)}.month-8{--month-color:hsl(210 62% 58%)}.month-9{--month-color:hsl(240 62% 58%)}.month-10{--month-color:hsl(270 62% 58%)}.month-11{--month-color:hsl(300 62% 58%)}.month-12{--month-color:hsl(330 62% 58%)}</style></head><body>
-<header><div><h1>VIDEOTECA</h1><div class="sub">Archivio personale di film e serie viste</div></div><div class="version">26.12.26 · REV 13</div></header>
+<header><div><h1>VIDEOTECA</h1><div class="sub">Archivio personale di film e serie viste</div></div><div class="version">26.12.26 · REV 20</div></header>
 <main>
 <nav class="navgroups">
  <div class="navgroup" id="videoNavGroup">
@@ -67,17 +96,20 @@ input.search{flex:1;min-width:220px}.hidden{display:none!important}
 <div class="field"><label>Anno di uscita</label><input id="fFilmYear" type="number" min="1888" max="2100"></div>
 <div class="field"><label>Genere</label><input id="fGenre" placeholder="Genere"></div>
 <div class="field"><label>Voto</label><input id="fRating" type="number" min="0" max="10" step="0.25"></div>
+<div class="field"><label>Visione</label><label style="display:flex;align-items:center;gap:9px;background:#071c2b;border:1px solid #24516a;border-radius:9px;padding:10px 12px;min-height:40px"><input id="fCinema" type="checkbox" style="min-width:auto;width:17px;height:17px;accent-color:#49c4e8"> <span>Visto al cinema</span></label></div>
+<div class="field"><label>Budget (USD)</label><input id="fBudget" type="number" min="0" step="1" placeholder="Es. 20000000"></div>
+<div class="field"><label>Incasso mondiale (USD)</label><input id="fRevenue" type="number" min="0" step="1" placeholder="Es. 35000000"></div>
 <div class="field full"><label>La tua recensione / note (importata dalla colonna K)</label><textarea id="fPersonalReview" rows="4" placeholder="La tua recensione personale…"></textarea></div>
 <div class="field"><label>URL diretto immagine copertina (JPG / PNG / WebP)</label><input id="fPoster" placeholder="https://…/poster.jpg"></div>
 <div class="field"><label>Link trailer italiano (YouTube)</label><input id="fTrailer" placeholder="Incolla il link del video YouTube in italiano"></div>
 <div class="field"><label>Link scheda film (MYmovies, IMDb, TMDb…)</label><input id="fSourceUrl" placeholder="https://www.mymovies.it/film/…"></div>
 </div><div class="actions"><button id="saveBtn">Salva titolo</button><button id="cancelBtn" class="secondary">Annulla</button></div>
 </div>
-<div class="tablewrap"><table><thead><tr><th class="cover-cell">COVER</th><th>N. ANNO</th><th>N. MESE</th><th>ANNO / MESE VISIONE</th><th>TITOLO</th><th>REGIA</th><th>ATTORI</th><th>ANNO USCITA</th><th>GENERE</th><th>VOTO</th><th>AZIONI</th></tr></thead><tbody id="listRows"></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th class="cover-cell">COVER</th><th>N. ANNO</th><th>N. MESE</th><th>ANNO / MESE VISIONE</th><th>TITOLO</th><th>REGIA</th><th>ATTORI</th><th>ANNO USCITA</th><th>GENERE</th><th>VOTO</th><th>CINEMA</th><th>AZIONI</th></tr></thead><tbody id="listRows"></tbody></table></div>
 </section>
-<div class="foot">Videoteca: ordinamento dal titolo visto più recentemente al più vecchio. Elenco: progressivi annuali e mensili distinti per Film e Serie TV. I nuovi inserimenti vengono salvati in questo browser e possono essere esportati in JSON.</div>
+<div class="foot">Videoteca: ordinamento dal titolo visto più recentemente al più vecchio. Elenco: progressivi annuali e mensili distinti per Film e Serie TV; flag cinema e voti evidenziati. Budget e incassi sono visualizzati nelle schede film quando disponibili. I nuovi inserimenti vengono salvati in questo browser e possono essere esportati in JSON.</div>
 </main>
-<div id="modal" class="modal"><div class="detail"><div><img id="dPoster" class="detailposter" alt="Copertina"></div><div><button class="close secondary" id="closeModal">Chiudi ✕</button><h2 id="dTitle"></h2><div id="dPills" class="seq"></div><div id="dMeta"></div>
+<div id="modal" class="modal"><div class="detail"><div><img id="dPoster" class="detailposter" alt="Copertina"><div id="dFinancial" class="financial-panel"></div></div><div><button class="close secondary" id="closeModal">Chiudi ✕</button><h2 id="dTitle"></h2><div id="dPills" class="seq"></div><div id="dMeta"></div>
 <div class="personal-review"><div class="review-heading">LA TUA RECENSIONE / NOTE</div><div id="dReview" class="review-content"></div></div>
 <div class="trailer-section">
  <div class="review-heading">TRAILER</div>
@@ -133,15 +165,49 @@ function renderVideo(){
  const arr=viewFiltered();$("vTotal").textContent=arr.length;
  $("vYear").textContent=arr.length?Math.max(...arr.map(x=>Number(x.watchYear)||0)):"—";
  const rated=arr.map(x=>Number(x.rating)).filter(Number.isFinite);$("vRating").textContent=rated.length?(rated.reduce((a,b)=>a+b,0)/rated.length).toFixed(1):"—";
- $("cards").innerHTML=arr.map(x=>`<article class="card" data-id="${esc(x.id)}"><div class="poster">${x.poster?`<img loading="lazy" src="${esc(x.poster)}" alt="Locandina ${esc(x.title)}">`:esc((x.title||"??").slice(0,2).toUpperCase())}</div><div class="body"><div class="seq"><span class="pill">${x.watchYear} · ${months[x.watchMonth]||"?"}</span><span class="pill">#${x.annualNo} anno</span><span class="pill">#${x.monthNo} mese</span></div><div class="title">${esc(x.title)}</div><div class="meta">${esc(x.director||"Regia non indicata")}</div><div class="meta">${esc(x.filmYear||"Anno non indicato")} · ${esc(x.genre||"Genere non indicato")}</div><div class="rating">${x.rating?`★ ${esc(x.rating)}`:"—"}</div></div></article>`).join("")||'<div class="meta">Nessun titolo trovato.</div>';
+ $("cards").innerHTML=arr.map(x=>`<article class="card ${ratingCardClass(x.rating)}" data-id="${esc(x.id)}"><div class="poster">${x.poster?`<img loading="lazy" src="${esc(x.poster)}" alt="Locandina ${esc(x.title)}">`:esc((x.title||"??").slice(0,2).toUpperCase())}</div><div class="body"><div class="seq"><span class="pill">${x.watchYear} · ${months[x.watchMonth]||"?"}</span><span class="pill">#${x.annualNo} anno</span><span class="pill">#${x.monthNo} mese</span></div><div class="title">${esc(x.title)}</div><div class="meta">${esc(x.director||"Regia non indicata")}</div><div class="meta">${esc(x.filmYear||"Anno non indicato")} · ${esc(x.genre||"Genere non indicato")}</div><div class="rating">${x.rating?`★ ${esc(x.rating)}`:"—"}</div></div></article>`).join("")||'<div class="meta">Nessun titolo trovato.</div>';
  document.querySelectorAll(".card").forEach(el=>el.onclick=()=>openDetail(el.dataset.id));
 }
 function listFiltered(){
  const q=$("lSearch").value.toLowerCase(),y=$("lYearFilter").value,m=$("lMonthFilter").value;
  return sorted(items.filter(x=>x.type===listKind&&(!y||String(x.watchYear)===y)&&(!m||String(x.watchMonth)===m)&&(!q||[x.title,x.director,x.actors,x.genre,x.filmYear].join(" ").toLowerCase().includes(q))));
 }
+function ratingClass(value){
+ const n=Number(String(value??"").replace(",","."));
+ if(!Number.isFinite(n)) return "";
+ if(n>9) return "rating-10";
+ if(n===9) return "rating-9";
+ if(n>=8) return "rating-8";
+ if(n>=4 && n<5) return "rating-low";
+ if(n<4) return "rating-poor";
+ return "";
+}
+function ratingRowClass(value){
+ const n=Number(String(value??"").replace(",","."));
+ if(!Number.isFinite(n)) return "";
+ if(n>9) return "row-rating-10";
+ if(n===9) return "row-rating-9";
+ if(n>=8) return "row-rating-8";
+ if(n>=4 && n<5) return "row-rating-low";
+ if(n<4) return "row-rating-poor";
+ return "";
+}
+function ratingCardClass(value){
+ const n=Number(String(value??"").replace(",","."));
+ if(!Number.isFinite(n)) return "";
+ if(n>9) return "card-rating-10";
+ if(n===9) return "card-rating-9";
+ if(n>=8) return "card-rating-8";
+ if(n>=4 && n<5) return "card-rating-low";
+ if(n<4) return "card-rating-poor";
+ return "";
+}
+function moneyUSD(value){
+ const n=Number(value);
+ return Number.isFinite(n)&&n>0 ? new Intl.NumberFormat("it-IT",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(n) : "";
+}
 function renderList(){
- $("listRows").innerHTML=listFiltered().map(x=>`<tr><td class="cover-cell">${x.poster?`<img class="cover-thumb" data-open="${esc(x.id)}" src="${esc(x.poster)}" alt="Apri scheda ${esc(x.title)}" title="Apri in Videoteca" onerror="this.outerHTML='<span class=cover-fallback data-open=&quot;${esc(x.id)}&quot;>${esc((x.title||'??').slice(0,2).toUpperCase())}</span>'">`:`<span class="cover-fallback" data-open="${esc(x.id)}" title="Apri in Videoteca">${esc((x.title||"??").slice(0,2).toUpperCase())}</span>`}</td><td><b>${x.annualNo}</b></td><td><b>${x.monthNo}</b></td><td class="month-cell month-${Number(x.watchMonth)||0}">${x.watchYear}<br>${months[x.watchMonth]||"?"}</td><td><b>${esc(x.title)}</b></td><td>${esc(x.director||"")}</td><td>${esc(x.actors||"")}</td><td>${esc(x.filmYear||"")}</td><td>${esc(x.genre||"")}</td><td>${esc(x.rating||"")}</td><td><button data-edit="${esc(x.id)}">Modifica</button></td></tr>`).join("")||'<tr><td colspan="11">Nessun titolo trovato.</td></tr>';
+ $("listRows").innerHTML=listFiltered().map(x=>`<tr class="${ratingRowClass(x.rating)}"><td class="cover-cell">${x.poster?`<img class="cover-thumb" data-open="${esc(x.id)}" src="${esc(x.poster)}" alt="Apri scheda ${esc(x.title)}" title="Apri in Videoteca" onerror="this.outerHTML='<span class=cover-fallback data-open=&quot;${esc(x.id)}&quot;>${esc((x.title||'??').slice(0,2).toUpperCase())}</span>'">`:`<span class="cover-fallback" data-open="${esc(x.id)}" title="Apri in Videoteca">${esc((x.title||"??").slice(0,2).toUpperCase())}</span>`}</td><td><b>${x.annualNo}</b></td><td><b>${x.monthNo}</b></td><td class="month-cell month-${Number(x.watchMonth)||0}">${x.watchYear}<br>${months[x.watchMonth]||"?"}</td><td><b>${esc(x.title)}</b></td><td>${esc(x.director||"")}</td><td>${esc(x.actors||"")}</td><td>${esc(x.filmYear||"")}</td><td>${esc(x.genre||"")}</td><td><span class="rating-cell ${ratingClass(x.rating)}">${esc(x.rating||"")}</span></td><td>${x.type==="Film"?(x.cinema?'<span class="cinema-flag">🎬 Cinema</span>':'<span class="cinema-empty">—</span>'):'<span class="cinema-empty">—</span>'}</td><td><button data-edit="${esc(x.id)}">Modifica</button></td></tr>`).join("")||'<tr><td colspan="12">Nessun titolo trovato.</td></tr>';
  document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>showForm(b.dataset.edit));
  document.querySelectorAll("[data-open]").forEach(el=>el.onclick=()=>{const id=el.dataset.open;switchView("video");videoKind=items.find(z=>z.id===id)?.type||"Film";document.querySelectorAll("[data-kind]").forEach(z=>z.classList.toggle("active",z.dataset.kind===videoKind));renderVideo();openDetail(id);});
 }
@@ -151,7 +217,8 @@ function openDetail(id){
  $("dTitle").textContent=detailItem.title;
  $("dPoster").src=detailItem.poster||"";$("dPoster").style.visibility=detailItem.poster?"visible":"hidden";
  $("dPills").innerHTML=`<span class="pill">${detailItem.type==="Film"?"Film":"Serie TV"}</span><span class="pill">${detailItem.watchYear} · ${months[detailItem.watchMonth]}</span><span class="pill">#${detailItem.annualNo} anno</span><span class="pill">#${detailItem.monthNo} mese</span>`;
- $("dMeta").innerHTML=[["Regia",detailItem.director],["Attori",detailItem.actors],["Anno uscita",detailItem.filmYear],["Genere",detailItem.genre],["Voto",detailItem.rating],["Fonte dati",detailItem.sourceUrl]].filter(a=>a[1]).map(a=>`<div class="detailmeta"><b>${a[0]}:</b> ${esc(a[1])}</div>`).join("");
+ $("dFinancial").innerHTML=detailItem.type==="Film"?`<div class="financial-box"><div class="financial-label">Budget (USD)</div><div class="financial-value ${moneyUSD(detailItem.budget)?"":"missing"}">${moneyUSD(detailItem.budget)||"Da inserire"}</div></div><div class="financial-box"><div class="financial-label">Incasso mondiale (USD)</div><div class="financial-value ${moneyUSD(detailItem.revenue)?"":"missing"}">${moneyUSD(detailItem.revenue)||"Da inserire"}</div></div>`:"";
+ $("dMeta").innerHTML=[["Regia",detailItem.director],["Attori",detailItem.actors],["Anno uscita",detailItem.filmYear],["Genere",detailItem.genre],["Voto",detailItem.rating],...(detailItem.type==="Film"?[["Budget",moneyUSD(detailItem.budget)],["Incasso mondiale",moneyUSD(detailItem.revenue)]]:[]),["Fonte dati",detailItem.sourceUrl]].filter(a=>a[1]).map(a=>`<div class="detailmeta"><b>${a[0]}:</b> ${esc(a[1])}</div>`).join("")+(detailItem.type==="Film"&&detailItem.cinema?'<div class="detailmeta"><span class="cinema-flag">🎬 Visto al cinema</span></div>':"");
  $("dReview").textContent=detailItem.personalReview||detailItem.note||"Nessuna recensione inserita.";
  const url=detailItem.trailer||("https://www.youtube.com/results?search_query="+encodeURIComponent(detailItem.title+" trailer italiano"));
  $("trailerBtn").href=url;
@@ -165,7 +232,7 @@ function showForm(id=null){
  editingId=id;const x=id?items.find(z=>z.id===id):null;
  $("formTitle").textContent=x?"Modifica scheda":"Nuovo titolo";
  $("fType").value=x?.type||listKind;$("fWatchYear").value=x?.watchYear||new Date().getFullYear();$("fWatchMonth").value=x?.watchMonth||new Date().getMonth()+1;
- $("fTitle").value=x?.title||"";$("fDirector").value=x?.director||"";$("fActors").value=x?.actors||"";$("fFilmYear").value=x?.filmYear||"";$("fGenre").value=x?.genre||"";$("fRating").value=x?.rating||"";$("fPersonalReview").value=x?.personalReview||x?.note||"";$("fPoster").value=x?.poster||"";$("fTrailer").value=x?.trailer||"";$("fSourceUrl").value=x?.sourceUrl||"";
+ $("fTitle").value=x?.title||"";$("fDirector").value=x?.director||"";$("fActors").value=x?.actors||"";$("fFilmYear").value=x?.filmYear||"";$("fGenre").value=x?.genre||"";$("fRating").value=x?.rating||"";$("fCinema").checked=!!x?.cinema;$("fCinema").disabled=(x?.type||listKind)!=="Film";$("fBudget").value=x?.budget??"";$("fRevenue").value=x?.revenue??"";$("fPersonalReview").value=x?.personalReview||x?.note||"";$("fPoster").value=x?.poster||"";$("fTrailer").value=x?.trailer||"";$("fSourceUrl").value=x?.sourceUrl||"";
  $("entryForm").classList.remove("hidden");$("entryForm").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function normalizePosterInput(poster,sourceUrl){
@@ -176,7 +243,7 @@ function normalizePosterInput(poster,sourceUrl){
 function saveForm(){
  const title=$("fTitle").value.trim();if(!title){alert("Inserisci il titolo.");return}
  const links=normalizePosterInput($("fPoster").value,$("fSourceUrl").value);
- const obj={id:editingId||("new-"+Date.now()),type:$("fType").value,watchYear:Number($("fWatchYear").value),watchMonth:Number($("fWatchMonth").value),title,director:$("fDirector").value.trim(),actors:$("fActors").value.trim(),filmYear:$("fFilmYear").value,genre:$("fGenre").value.trim(),rating:$("fRating").value,personalReview:$("fPersonalReview").value.trim(),note:$("fPersonalReview").value.trim(),poster:links.poster,trailer:$("fTrailer").value.trim(),sourceUrl:links.sourceUrl,sourceRow:999999};
+ const obj={id:editingId||("new-"+Date.now()),type:$("fType").value,watchYear:Number($("fWatchYear").value),watchMonth:Number($("fWatchMonth").value),title,director:$("fDirector").value.trim(),actors:$("fActors").value.trim(),filmYear:$("fFilmYear").value,genre:$("fGenre").value.trim(),rating:$("fRating").value,cinema:$("fType").value==="Film"&&$("fCinema").checked,budget:$("fType").value==="Film"?($("fBudget").value?Number($("fBudget").value):null):null,revenue:$("fType").value==="Film"?($("fRevenue").value?Number($("fRevenue").value):null):null,personalReview:$("fPersonalReview").value.trim(),note:$("fPersonalReview").value.trim(),poster:links.poster,trailer:$("fTrailer").value.trim(),sourceUrl:links.sourceUrl,sourceRow:editingId?(items.find(x=>x.id===editingId)?.sourceRow??0):(Math.max(0,...items.map(x=>Number(x.sourceRow)||0))+1)};
  if(editingId){const i=items.findIndex(x=>x.id===editingId);items[i]={...items[i],...obj}}else items.push(obj);
  recalc();saveData();$("entryForm").classList.add("hidden");render();
 }
