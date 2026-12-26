@@ -55,7 +55,7 @@ input.search{flex:1;min-width:220px}.hidden{display:none!important}
 </section>
 <section id="listView" class="hidden">
 
-<div class="toolbar"><input class="search" id="lSearch" placeholder="Cerca nel catalogo…"><select id="lYearFilter"><option value="">Tutti gli anni di visione</option></select><select id="lMonthFilter"><option value="">Tutti i mesi</option></select><button id="newBtn">+ Nuovo titolo</button><button id="exportBtn" class="secondary">Esporta JSON</button></div>
+<div class="toolbar"><input class="search" id="lSearch" placeholder="Cerca nel catalogo…"><select id="lYearFilter"><option value="">Tutti gli anni di visione</option></select><select id="lMonthFilter"><option value="">Tutti i mesi</option></select><button id="newBtn">+ Nuovo titolo</button><button id="exportBtn" class="secondary">Esporta JSON</button><button id="importBtn" class="secondary">Importa JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
 <div id="entryForm" class="formpanel hidden">
 <h3 id="formTitle">Nuovo titolo</h3><div class="formgrid">
 <div class="field"><label>Tipo</label><select id="fType"><option>Film</option><option>Serie</option></select></div>
@@ -190,6 +190,19 @@ document.querySelectorAll("[data-listkind]").forEach(b=>b.onclick=()=>{listKind=
 $("newBtn").onclick=()=>showForm();$("saveBtn").onclick=saveForm;$("cancelBtn").onclick=()=>$("entryForm").classList.add("hidden");
 $("closeModal").onclick=()=>$("modal").classList.remove("open");$("editFromDetail").onclick=()=>{$("modal").classList.remove("open");switchView("list");listKind=detailItem.type;document.querySelectorAll("[data-listkind]").forEach(z=>z.classList.toggle("active",z.dataset.listkind===listKind));showForm(detailItem.id)};
 $("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Videoteca_Elenco_backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{
+ const file=e.target.files?.[0]; if(!file)return;
+ try{
+  const parsed=JSON.parse(await file.text());
+  if(!Array.isArray(parsed)||!parsed.length||!parsed.every(x=>x&&typeof x==="object"&&x.id&&x.title&&["Film","Serie"].includes(x.type))) throw new Error("Il file non contiene un archivio Videoteca valido.");
+  if(!confirm(`Stai per importare ${parsed.length} schede. L'archivio attuale verrà sostituito. Vuoi continuare?`)) return;
+  const existing=new Map(items.map(x=>[x.id,x]));
+  const personal=["watchYear","watchMonth","annualNo","monthNo","rating","personalReview","note","personalStars","sourceRow"];
+  items=parsed.map(incoming=>{const old=existing.get(incoming.id); if(!old)return {...incoming}; const merged={...old,...incoming}; personal.forEach(k=>{if(old[k]!==undefined) merged[k]=old[k]}); return merged;});
+  saveData(); render(); alert(`Importazione completata: ${items.length} schede caricate. I dati personali già presenti in questo browser sono stati mantenuti.`);
+ }catch(err){alert("Importazione non riuscita: "+err.message)}finally{e.target.value=""}
+};
 months.slice(1).forEach((m,i)=>$("fWatchMonth").insertAdjacentHTML("beforeend",`<option value="${i+1}">${m}</option>`));
 render();
 </script></body></html>
