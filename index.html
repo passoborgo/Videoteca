@@ -344,20 +344,28 @@ $("exportBtn").onclick=async()=>{
  const filename="VDT261227.03.json";
  const content=JSON.stringify(items,null,2);
  try{
-  if(window.showDirectoryPicker){
-   const dir=await window.showDirectoryPicker({mode:"readwrite"});
-   const fileHandle=await dir.getFileHandle(filename,{create:true});
-   const writable=await fileHandle.createWritable();
+  if(window.showSaveFilePicker){
+   const handle=await window.showSaveFilePicker({
+    suggestedName:filename,
+    types:[{description:"Backup Videoteca JSON",accept:{"application/json":[".json"]}}]
+   });
+   const writable=await handle.createWritable();
    await writable.write(new Blob([content],{type:"application/json"}));
    await writable.close();
-   alert("Backup salvato nella cartella scelta: "+filename);
+   alert("Backup creato correttamente: "+filename);
   }else{
-   const blob=new Blob([content],{type:"application/json"}),a=document.createElement("a");
-   a.href=URL.createObjectURL(blob);a.download=filename;a.click();
-   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+   const blob=new Blob([content],{type:"application/json"});
+   const url=URL.createObjectURL(blob);
+   const a=document.createElement("a");
+   a.href=url;
+   a.download=filename;
+   document.body.appendChild(a);
+   a.click();
+   a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),1500);
   }
  }catch(err){
-  if(err.name!=="AbortError") alert("Salvataggio non riuscito: "+err.message);
+  if(err.name!=="AbortError") alert("Esportazione JSON non riuscita: "+err.message);
  }
 };
 $("importBtn").onclick=()=>$("importFile").click();
