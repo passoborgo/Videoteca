@@ -140,7 +140,7 @@ tr.row-rating-poor td:first-child{box-shadow:inset 4px 0 #ff4040}
 @media(max-width:1050px){.navgroups{grid-template-columns:1fr;gap:10px}.nav-video,.nav-actions{align-items:center}.nav-actions{display:flex;justify-content:center;flex-wrap:wrap}.nav-summary{width:100%;max-width:720px;margin:auto}}
 @media(max-width:650px){.nav-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.watch-add{flex-wrap:wrap}.watch-add input{min-width:100%}}
 
-/* VDT270101.07 – nav su una sola riga, Da vedere tra riepilogo ed Elenco */
+/* VDT270101.08 – nav su una sola riga, Da vedere tra riepilogo ed Elenco */
 .navgroups{display:grid;grid-template-columns:auto minmax(420px,1fr) auto auto;align-items:center;gap:12px;margin:0 0 16px;padding:4px 0 12px;border-bottom:1px solid var(--line);max-width:100%}
 .nav-video{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;width:auto}
 .nav-video .navheading,.nav-actions .navheading{min-width:0;width:auto;white-space:nowrap;padding:9px 14px}
@@ -178,8 +178,34 @@ tr.row-rating-poor td:first-child{box-shadow:inset 4px 0 #ff4040}
 .watch-table th:nth-child(7),.watch-table td:nth-child(7){width:10%;text-align:center}
 .watch-seen{justify-content:center;cursor:pointer}
 .watch-seen input{cursor:pointer}
+
+.nav-new-title{white-space:nowrap;padding:9px 13px;font-size:12px;background:#123d56;border-color:#28708c}
+#videoView>.toolbar select,#listView>.toolbar select{min-width:145px;max-width:210px}
+@media(max-width:1050px){.nav-new-title{font-size:11px;padding:8px 9px}}
+
+/* VDT270101.09: compact single-row navigation and header backup controls */
+nav.navgroups{display:grid;grid-template-columns:auto minmax(340px,1fr) auto;align-items:center;gap:14px;margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid var(--line);width:100%}
+nav .navgroup{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:6px;width:auto;min-width:0;padding:0}
+nav .navheading{min-width:0;width:auto;padding:9px 13px;font-size:12px;white-space:nowrap}
+nav .navsub{display:flex;gap:5px;flex-wrap:nowrap}
+nav .navsub button{padding:7px 10px;font-size:11px;white-space:nowrap}
+.nav-summary{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0;min-width:0}
+.nav-summary .stat{padding:5px 8px;min-height:0;border-radius:8px}
+.nav-summary .stat b{font-size:16px;line-height:1.05;white-space:nowrap}
+.nav-summary .stat span{font-size:9px;line-height:1.15;letter-spacing:0;white-space:nowrap}
+.nav-right{display:flex;align-items:center;gap:7px;justify-content:flex-end;white-space:nowrap}
+.nav-right .navheading{padding:9px 12px}
+.header-tools{position:absolute;top:10px;right:clamp(12px,2vw,30px);display:flex;flex-direction:column;align-items:stretch;gap:5px;z-index:3}
+.header-tools .version{position:static;text-align:center;padding:5px 9px;font-size:11px}
+.header-tools button{padding:5px 9px;font-size:10px;min-width:110px}
+#listView th[data-sort]{cursor:pointer;user-select:none;white-space:nowrap}
+#listView th[data-sort]:hover{color:var(--cyan)}
+#listView th .sort-arrows{display:inline-block;margin-left:4px;color:var(--cyan);font-size:12px;font-weight:900}
+#listView th.sorted{color:var(--cyan)}
+@media(max-width:1050px){nav.navgroups{grid-template-columns:auto minmax(220px,1fr);row-gap:8px}.nav-right{grid-column:1/-1;justify-content:center}.nav-summary{max-width:100%}}
+@media(max-width:680px){nav.navgroups{display:flex;flex-wrap:wrap;justify-content:center}.nav-summary{flex:1 1 100%;order:3}.nav-right{flex:1 1 100%;order:4;flex-wrap:wrap}.header-tools{top:5px;right:7px}.header-tools button{min-width:92px}}
 </style></head><body>
-<header><div><h1>VIDEOTECA</h1><div class="sub">Archivio personale di film e serie viste</div></div><div class="version">VDT270101.07</div></header>
+<header><div><h1>VIDEOTECA</h1><div class="sub">Archivio personale di film e serie viste</div></div><div class="header-tools"><div class="version">VDT270101.09</div><button id="exportBtn" class="secondary">⇧ Esporta JSON</button><button id="importBtn" class="secondary">⇩ Importa JSON</button></div></header>
 <main>
 <nav class="navgroups">
  <div class="navgroup nav-video" id="videoNavGroup">
@@ -187,21 +213,21 @@ tr.row-rating-poor td:first-child{box-shadow:inset 4px 0 #ff4040}
   <div class="navsub"><button class="active" data-kind="Film">Film</button><button data-kind="Serie">Serie TV</button></div>
  </div>
  <div class="stats nav-summary"><div class="stat"><b id="vTotal">0</b><span id="vTotalLabel">Film</span></div><div class="stat"><b id="vRating">—</b><span>Voto medio</span></div><div class="stat"><b id="vCinema">0</b><span>Visti al cinema</span></div><div class="stat"><b id="vFavorites">0</b><span>Preferiti</span></div></div>
- <button class="navheading watch-nav watch-center" data-view="watch">DA VEDERE</button>
- <div class="navgroup nav-actions" id="listNavGroup">
+ <div class="nav-right">
+  <button class="navheading nav-new-title" id="navNewBtn">+ NUOVO TITOLO</button>
+  <button class="navheading watch-nav watch-center" data-view="watch">DA VEDERE</button>
   <button class="navheading" data-view="list">ELENCO</button>
-  <div class="navsub"><button class="active" data-listkind="Film">Film</button><button data-listkind="Serie">Serie TV</button></div>
  </div>
 </nav>
 <section id="videoView">
 
 
-<div class="toolbar"><input class="search" id="vSearch" placeholder="Cerca titolo, regia, attori o genere…"><select id="vYearFilter"><option value="">Tutti gli anni</option></select><select id="vMonthFilter"><option value="">Tutti i mesi</option></select><select id="vGenreFilter"><option value="">Tutti i generi</option></select><select id="vCinemaFilter"><option value="">Cinema: tutti</option><option value="yes">Visti al cinema</option><option value="no">Non visti al cinema</option></select><select id="vFavoriteFilter"><option value="">Preferiti: tutti</option><option value="yes">Solo preferiti ★</option></select></div>
+<div class="toolbar"><input class="search" id="vSearch" placeholder="Cerca titolo, regia, attori o genere…"><select id="vYearFilter"><option value="">Anno di visione: tutti</option></select><select id="vFilmYearFilter"><option value="">Anno di uscita: tutti</option></select><select id="vMonthFilter"><option value="">Tutti i mesi</option></select><select id="vGenreFilter"><option value="">Tutti i generi</option></select><select id="vCinemaFilter"><option value="">Cinema: tutti</option><option value="yes">Visti al cinema</option><option value="no">Non visti al cinema</option></select><select id="vFavoriteFilter"><option value="">Preferiti: tutti</option><option value="yes">Solo preferiti ★</option></select></div>
 <div id="cards" class="grid"></div>
 </section>
 <section id="listView" class="hidden">
 
-<div class="toolbar"><input class="search" id="lSearch" placeholder="Cerca nel catalogo…"><select id="lYearFilter"><option value="">Tutti gli anni di visione</option></select><select id="lMonthFilter"><option value="">Tutti i mesi</option></select><button id="newBtn">+ Nuovo titolo</button><button id="exportBtn" class="secondary">Salva JSON</button><button id="importBtn" class="secondary">Importa JSON</button><button id="tmdbEnrichBtn" class="secondary">Completa dati TMDb</button><span id="tmdbStatus" class="meta" aria-live="polite"></span><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+<div class="toolbar"><input class="search" id="lSearch" placeholder="Cerca nel catalogo…"><select id="lYearFilter"><option value="">Anno di visione: tutti</option></select><select id="lFilmYearFilter"><option value="">Anno di uscita: tutti</option></select><select id="lMonthFilter"><option value="">Tutti i mesi</option></select><button id="tmdbEnrichBtn" class="secondary">Completa dati TMDb</button><span id="tmdbStatus" class="meta" aria-live="polite"></span><input id="importFile" type="file" accept=".json,application/json" hidden></div>
 <div id="entryForm" class="formpanel hidden">
 <h3 id="formTitle">Nuovo titolo</h3><div class="formgrid">
 <div class="field"><label>Tipo</label><select id="fType"><option>Film</option><option>Serie</option></select></div>
@@ -222,7 +248,7 @@ tr.row-rating-poor td:first-child{box-shadow:inset 4px 0 #ff4040}
 <div class="field"><label>Link scheda film (MYmovies, IMDb, TMDb…)</label><input id="fSourceUrl" placeholder="https://www.mymovies.it/film/…"></div>
 </div><div class="actions"><button id="saveBtn">Salva titolo</button><button id="cancelBtn" class="secondary">Annulla</button></div>
 </div>
-<div class="tablewrap"><table><thead><tr><th class="cover-cell">COVER</th><th>N. ANNO</th><th>N. MESE</th><th>ANNO / MESE VISIONE</th><th>TITOLO</th><th>REGIA</th><th>ATTORI</th><th>ANNO USCITA</th><th>GENERE</th><th>VOTO</th><th>AZIONI</th></tr></thead><tbody id="listRows"></tbody></table></div>
+<div class="tablewrap"><table><thead><tr><th class="cover-cell">COVER</th><th data-sort="annualNo">N. ANNO <span class="sort-arrows">↕</span></th><th data-sort="monthNo">N. MESE <span class="sort-arrows">↕</span></th><th data-sort="watchYear">ANNO / MESE VISIONE <span class="sort-arrows">↕</span></th><th data-sort="title">TITOLO <span class="sort-arrows">↕</span></th><th data-sort="director">REGIA <span class="sort-arrows">↕</span></th><th data-sort="actors">ATTORI <span class="sort-arrows">↕</span></th><th data-sort="filmYear">ANNO USCITA <span class="sort-arrows">↕</span></th><th data-sort="genre">GENERE <span class="sort-arrows">↕</span></th><th data-sort="rating">VOTO <span class="sort-arrows">↕</span></th><th>AZIONI</th></tr></thead><tbody id="listRows"></tbody></table></div>
 </section>
 <section id="watchView" class="hidden">
  <div class="watch-head"><div><h2>Film e serie da vedere</h2><p class="meta">La tua lista personale: spunta «Visto» quando hai guardato un titolo.</p></div></div>
@@ -285,15 +311,17 @@ function recalc(){
 }
 function fillFilters(){
  const ys=[...new Set(items.map(x=>x.watchYear).filter(Boolean))].sort((a,b)=>b-a);
- ["vYearFilter","lYearFilter"].forEach(id=>{$(id).innerHTML='<option value="">Tutti gli anni</option>'+ys.map(y=>`<option>${y}</option>`).join("")});
+ ["vYearFilter","lYearFilter"].forEach(id=>{$(id).innerHTML='<option value="">Anno di visione: tutti</option>'+ys.map(y=>`<option>${y}</option>`).join("")});
+ const releaseYears=[...new Set(items.map(x=>Number(x.filmYear)).filter(y=>Number.isFinite(y)&&y>0))].sort((a,b)=>b-a);
+ ["vFilmYearFilter","lFilmYearFilter"].forEach(id=>{$(id).innerHTML='<option value="">Anno di uscita: tutti</option>'+releaseYears.map(y=>`<option>${y}</option>`).join("")});
  const ms=months.slice(1).map((m,i)=>`<option value="${i+1}">${m}</option>`).join("");
  ["vMonthFilter","lMonthFilter"].forEach(id=>{$(id).innerHTML='<option value="">Tutti i mesi</option>'+ms});
  const gs=[...new Set(items.map(x=>x.genre).filter(Boolean))].sort();
  $("vGenreFilter").innerHTML='<option value="">Tutti i generi</option>'+gs.map(g=>`<option>${esc(g)}</option>`).join("");
 }
 function viewFiltered(){
- let q=$("vSearch").value.toLowerCase(),y=$("vYearFilter").value,m=$("vMonthFilter").value,g=$("vGenreFilter").value,c=$("vCinemaFilter").value;
- return sorted(items.filter(x=>x.type===videoKind&&(!y||String(x.watchYear)===y)&&(!m||String(x.watchMonth)===m)&&(!g||x.genre===g)&&(!c||(c==="yes"?x.cinema===true:x.cinema!==true))&&(!$("vFavoriteFilter").value||x.favorite===true)&&(!q||[x.title,x.director,x.actors,x.genre,x.filmYear].join(" ").toLowerCase().includes(q))));
+ let q=$("vSearch").value.toLowerCase(),y=$("vYearFilter").value,fy=$("vFilmYearFilter").value,m=$("vMonthFilter").value,g=$("vGenreFilter").value,c=$("vCinemaFilter").value;
+ return sorted(items.filter(x=>x.type===videoKind&&(!y||String(x.watchYear)===y)&&(!fy||String(x.filmYear)===fy)&&(!m||String(x.watchMonth)===m)&&(!g||x.genre===g)&&(!c||(c==="yes"?x.cinema===true:x.cinema!==true))&&(!$("vFavoriteFilter").value||x.favorite===true)&&(!q||[x.title,x.director,x.actors,x.genre,x.filmYear].join(" ").toLowerCase().includes(q))));
 }
 function renderVideo(){
  const arr=viewFiltered();
@@ -310,9 +338,18 @@ function renderVideo(){
  document.querySelectorAll("[data-favorite]").forEach(el=>el.onclick=e=>{e.stopPropagation();toggleFavorite(el.dataset.favorite)});
 
 }
+let listSort={key:"watchYear",dir:-1};
 function listFiltered(){
- const q=$("lSearch").value.toLowerCase(),y=$("lYearFilter").value,m=$("lMonthFilter").value;
- return sorted(items.filter(x=>x.type===listKind&&(!y||String(x.watchYear)===y)&&(!m||String(x.watchMonth)===m)&&(!q||[x.title,x.director,x.actors,x.genre,x.filmYear].join(" ").toLowerCase().includes(q))));
+ const q=$("lSearch").value.toLowerCase(),y=$("lYearFilter").value,fy=$("lFilmYearFilter").value,m=$("lMonthFilter").value;
+ const filtered=sorted(items.filter(x=>x.type===listKind&&(!y||String(x.watchYear)===y)&&(!fy||String(x.filmYear)===fy)&&(!m||String(x.watchMonth)===m)&&(!q||[x.title,x.director,x.actors,x.genre,x.filmYear].join(" ").toLowerCase().includes(q))));
+ const numeric=["annualNo","monthNo","watchYear","filmYear","rating"];
+ return filtered.slice().sort((a,b)=>{
+  const av=a[listSort.key]??"",bv=b[listSort.key]??"";
+  let cmp;
+  if(numeric.includes(listSort.key)){const an=Number(String(av).replace(",",".")),bn=Number(String(bv).replace(",","."));cmp=(Number.isFinite(an)?an:-Infinity)-(Number.isFinite(bn)?bn:-Infinity);}
+  else cmp=String(av).localeCompare(String(bv),"it",{numeric:true,sensitivity:"base"});
+  return cmp*listSort.dir;
+ });
 }
 function ratingClass(value){
  const n=Number(String(value??"").replace(",","."));
@@ -511,15 +548,26 @@ function saveForm(){
  if(editReturnScrollY!==null)restoreEditPosition();
 }
 function switchView(v){$("videoView").classList.toggle("hidden",v!=="video");$("listView").classList.toggle("hidden",v!=="list");$("watchView").classList.toggle("hidden",v!=="watch");document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===v));if(v==="watch")renderWatch();}
-document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{switchView(b.dataset.view);});
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{if(b.dataset.view==="list"){listKind=videoKind;$("fType").value=listKind;}switchView(b.dataset.view);if(b.dataset.view==="list")renderList();});
 
 document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>{videoKind=b.dataset.kind;switchView("video");document.querySelectorAll("[data-kind]").forEach(z=>z.classList.toggle("active",z===b));renderVideo()});
 document.querySelectorAll("[data-listkind]").forEach(b=>b.onclick=()=>{listKind=b.dataset.listkind;switchView("list");document.querySelectorAll("[data-listkind]").forEach(z=>z.classList.toggle("active",z===b));$("fType").value=listKind;renderList()});
-["vSearch","vYearFilter","vMonthFilter","vGenreFilter","vCinemaFilter","vFavoriteFilter"].forEach(id=>$(id).addEventListener(id==="vSearch"?"input":"change",renderVideo));
-["lSearch","lYearFilter","lMonthFilter"].forEach(id=>$(id).addEventListener(id==="lSearch"?"input":"change",renderList));
+["vSearch","vYearFilter","vFilmYearFilter","vMonthFilter","vGenreFilter","vCinemaFilter","vFavoriteFilter"].forEach(id=>$(id).addEventListener(id==="vSearch"?"input":"change",renderVideo));
+["lSearch","lYearFilter","lFilmYearFilter","lMonthFilter"].forEach(id=>$(id).addEventListener(id==="lSearch"?"input":"change",renderList));
+document.querySelectorAll("#listView th[data-sort]").forEach(th=>th.addEventListener("click",()=>{
+ const key=th.dataset.sort;
+ listSort={key,dir:listSort.key===key?-listSort.dir:1};
+ document.querySelectorAll("#listView th[data-sort]").forEach(h=>{
+  const active=h.dataset.sort===key;
+  h.classList.toggle("sorted",active);
+  const a=h.querySelector(".sort-arrows");
+  if(a)a.textContent=active?(listSort.dir===1?"↑":"↓"):"↕";
+ });
+ renderList();
+}));
 $("fType").addEventListener("change",updateCinemaField);
 $("watchAddBtn").onclick=addWatchTitle;$("watchTitle").addEventListener("keydown",e=>{if(e.key==="Enter")addWatchTitle();});
-$("newBtn").onclick=()=>showForm();$("saveBtn").onclick=saveForm;$("cancelBtn").onclick=()=>{$("entryForm").classList.add("hidden");pendingWatchId=null;if(editReturnScrollY!==null)restoreEditPosition();if(returnToWatchOnCancel){returnToWatchOnCancel=false;switchView("watch");renderWatch();}else if(!$("watchView").classList.contains("hidden"))renderWatch();};
+$("navNewBtn").onclick=()=>{listKind=videoKind;document.querySelectorAll("[data-listkind]").forEach(z=>z.classList.toggle("active",z.dataset.listkind===listKind));switchView("list");showForm();};$("saveBtn").onclick=saveForm;$("cancelBtn").onclick=()=>{$("entryForm").classList.add("hidden");pendingWatchId=null;if(editReturnScrollY!==null)restoreEditPosition();if(returnToWatchOnCancel){returnToWatchOnCancel=false;switchView("watch");renderWatch();}else if(!$("watchView").classList.contains("hidden"))renderWatch();};
 $("closeModal").onclick=()=>$("modal").classList.remove("open");
 $("closePerson").onclick=()=>$("personModal").classList.remove("open");
 $("personModal").addEventListener("click",e=>{if(e.target===$("personModal"))$("personModal").classList.remove("open")});
@@ -648,7 +696,7 @@ async function enrichFromTMDb(){
 $("tmdbEnrichBtn").onclick=enrichFromTMDb;
 
 $("exportBtn").onclick=async()=>{
- const filename="VDT270101.07.json";
+ const filename="VDT270101.08.json";
  const content=JSON.stringify(items,null,2);
  try{
   if(window.showSaveFilePicker){
